@@ -1,6 +1,6 @@
 ---
 title: "给自己搭了个短视频解析站：轻解析"
-date: 2026-11-04T23:40:00+08:00
+date: 2026-04-06T05:18:29+08:00
 draft: false
 url: "/posts/short-parse.html"
 aliases: ["/posts/short-parse/"]

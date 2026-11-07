@@ -1,6 +1,6 @@
 ---
 title: "给自己的播放器搭了个弹幕 API：danmu_api 部署教程 + 最优配置"
-date: 2026-11-04T15:00:00+08:00
+date: 2026-06-23T00:08:07+08:00
 draft: false
 url: "/posts/danmu-api.html"
 aliases: ["/posts/danmu-api/"]

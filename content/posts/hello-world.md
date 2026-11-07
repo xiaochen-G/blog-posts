@@ -1,6 +1,6 @@
 ---
 title: "你好，世界：博客开张了"
-date: 2026-11-03T10:00:00+08:00
+date: 2024-11-21T17:45:21+08:00
 draft: false
 url: "/posts/hello-world.html"
 aliases: ["/posts/hello-world/"]

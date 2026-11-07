@@ -1,6 +1,6 @@
 ---
 title: "给自己搭了个临时邮箱：Cloudflare + cloudflare_temp_email 完整教程"
-date: 2026-11-04T11:30:00+08:00
+date: 2025-05-07T20:36:53+08:00
 draft: false
 url: "/posts/temp-email.html"
 aliases: ["/posts/temp-email/"]

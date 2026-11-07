@@ -1,6 +1,6 @@
 ---
 title: "给自己写了个图床：轻图床 picbed"
-date: 2026-11-03T21:05:00+08:00
+date: 2025-09-18T19:28:41+08:00
 draft: false
 url: "/posts/picbed.html"
 aliases: ["/posts/picbed/"]
