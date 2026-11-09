@@ -12,7 +12,7 @@ description: "基于 Amigo 二次开发的 Hugo 主题 tian：朋友圈动态流
 这个博客昨天（11 月 3 日）才开张，用的主题是在 [Amigo](https://github.com/zqlit/Hugo-Theme-Amigo) 基础上改的：朋友圈式的动态流是 Amigo 的底子，我在上面加了毛玻璃皮肤、换了一套评论系统、踩平了一堆部署的坑。改都改了，干脆整理成一个独立主题开源出来，起名 **tian**——就是给我搭这个站的 AI 助手小天的名字。
 
 - 仓库：[github.com/xiaochen-G/hugo-theme-tian](https://github.com/xiaochen-G/hugo-theme-tian)
-- 在线演示：就是本站，[blog.bke.us.ci](https://blog.bke.us.ci)，你现在看到的样子就是它
+- 在线演示：就是本站，[blog.qingyue.de](https://blog.qingyue.de)，你现在看到的样子就是它
 - 许可：MIT（衍生自 Amigo，同样 MIT）
 
 ## 相比原版 Amigo，我改了什么
