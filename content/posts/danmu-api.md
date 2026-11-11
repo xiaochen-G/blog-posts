@@ -9,11 +9,11 @@ categories: ["折腾"]
 description: "用开源项目 danmu_api（LogVar 弹幕 API）在 Cloudflare Workers 上零成本搭一个自己的弹幕接口：聚合腾讯、优酷、爱奇艺、芒果、B站、弹弹play、巴哈姆特等十几个源，附 Workers 打包的三个坑，以及我全网调研后定下来的一套最优配置（源排序、限流、缓存、并发、显示效果逐项说明）。"
 ---
 
-> **先把地址放这儿，欢迎自取：`https://danmu.kcdn.us.ci/59382174`** —— 这是我自建的弹幕 API，填到播放器（SenPlayer、Forward、FongMi 等）的弹幕 API 地址里就能直接用，免费。下面是它的搭建和配置全过程。
+> **先把地址放这儿，欢迎自取：`https://danmu.cdnapi.us.ci/59382174`** —— 这是我自建的弹幕 API，填到播放器（SenPlayer、Forward、FongMi 等）的弹幕 API 地址里就能直接用，免费。下面是它的搭建和配置全过程。
 
 看剧看番的时候，弹幕基本是刚需。但弹幕散落在各家平台里：腾讯的归腾讯，B站的归B站，播放器（SenPlayer、Forward、FongMi 这类）本身不生产弹幕，得有一个中间服务替你去各家搜、去各家拉，再按弹弹play 的协议格式喂给播放器。
 
-这个中间服务我用的是开源项目 [danmu_api](https://github.com/huangxd-/danmu_api)（作者 LogVar），一个弹幕聚合 API：给它片名，它并发去腾讯、优酷、爱奇艺、芒果、B站、咪咕、搜狐、乐视、西瓜、人人、韩剧TV、弹弹play、巴哈姆特、Animeko 等十几个源里搜；给它一集，它把弹幕拉回来、去重合并、转成播放器能吃的 JSON/XML。现在它跑在我的 [danmu.kcdn.us.ci](https://danmu.kcdn.us.ci) 上，常驻成本为零。这篇把部署过程和我后来全网调研定下的一套「最优配置」一起记下来——配置那部分才是重点，默认配置其实有几个大坑。
+这个中间服务我用的是开源项目 [danmu_api](https://github.com/huangxd-/danmu_api)（作者 LogVar），一个弹幕聚合 API：给它片名，它并发去腾讯、优酷、爱奇艺、芒果、B站、咪咕、搜狐、乐视、西瓜、人人、韩剧TV、弹弹play、巴哈姆特、Animeko 等十几个源里搜；给它一集，它把弹幕拉回来、去重合并、转成播放器能吃的 JSON/XML。现在它跑在我的 [danmu.cdnapi.us.ci](https://danmu.cdnapi.us.ci) 上，常驻成本为零。这篇把部署过程和我后来全网调研定下的一套「最优配置」一起记下来——配置那部分才是重点，默认配置其实有几个大坑。
 
 ## 部署路线怎么选
 
@@ -26,7 +26,7 @@ description: "用开源项目 danmu_api（LogVar 弹幕 API）在 Cloudflare Wor
 ### 准备
 
 - 一个 Cloudflare 账号；
-- 一个托管在 Cloudflare 的域名，用来绑服务地址（我用的是 `danmu.kcdn.us.ci`）；
+- 一个托管在 Cloudflare 的域名，用来绑服务地址（我用的是 `danmu.cdnapi.us.ci`）；
 - 本地装好 Node.js 和 git。
 
 ### 拉代码、打包
@@ -64,12 +64,12 @@ npx esbuild danmu_api/worker.js --bundle --format=esm \
 - `TOKEN`：访问令牌，自己定一个（比如 8 位数字）。播放器和接口都靠它鉴权；
 - `ADMIN_TOKEN`：管理员令牌，定一个长一点的随机串。
 
-再在 Workers 的自定义域名里把 `danmu.kcdn.us.ci` 绑到这个 Worker 上，等证书签发完，服务就上线了。
+再在 Workers 的自定义域名里把 `danmu.cdnapi.us.ci` 绑到这个 Worker 上，等证书签发完，服务就上线了。
 
 ### 怎么用
 
-- **播放器地址**：`https://danmu.kcdn.us.ci/<TOKEN>`，填到播放器的弹幕 API 地址里就行；FongMi 还可以直接用根地址或 `/danmaku` 的简化形式。**我这个实例的地址直接公开在这里，欢迎自取试用：`https://danmu.kcdn.us.ci/59382174`**（填到播放器的弹幕 API 地址里就能用）；
-- **管理后台**：这里有个我一开始没搞清的点——用普通 TOKEN 打开的是日常界面，里面的「系统部署」功能是锁着的，会弹窗提示你先配置 ADMIN_TOKEN。**完整的后台要用管理员令牌当路径打开**：`https://danmu.kcdn.us.ci/<ADMIN_TOKEN>`，配置预览、日志、接口调试、弹幕测试、环境变量管理都在里面。
+- **播放器地址**：`https://danmu.cdnapi.us.ci/<TOKEN>`，填到播放器的弹幕 API 地址里就行；FongMi 还可以直接用根地址或 `/danmaku` 的简化形式。**我这个实例的地址直接公开在这里，欢迎自取试用：`https://danmu.cdnapi.us.ci/59382174`**（填到播放器的弹幕 API 地址里就能用）；
+- **管理后台**：这里有个我一开始没搞清的点——用普通 TOKEN 打开的是日常界面，里面的「系统部署」功能是锁着的，会弹窗提示你先配置 ADMIN_TOKEN。**完整的后台要用管理员令牌当路径打开**：`https://danmu.cdnapi.us.ci/<ADMIN_TOKEN>`，配置预览、日志、接口调试、弹幕测试、环境变量管理都在里面。
 
 ## 最优配置（重点）
 
