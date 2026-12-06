@@ -10,7 +10,7 @@ categories: ["分享"]
 description: "自己写的图床「轻图床」：拖拽、粘贴就能传图，单图 20MB，每天免费 100 张，重复图自动秒传。"
 ---
 
-![轻图床首页](https://cdn.jsdmirror.cn/gh/xiaochen-G/cdnya@v1.1.0/blog/images/picbed-home.jpg)
+![轻图床首页](https://jsd.onmicrosoft.cn/gh/xiaochen-G/cdnya@v1.1.0/blog/images/picbed-home.jpg)
 
 分享一下我自己写的图床 📷
 

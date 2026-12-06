@@ -9,7 +9,7 @@ categories: ["电竞"]
 description: "S16 半决赛，BLG 3:1 战胜 T1 晋级决赛 — LPL 首次在世界赛淘汰赛 BO5 击败 T1，11 月 15 日决赛对阵 Gen.G。"
 ---
 
-![BLG 晋级决赛官方海报](https://cdn.jsdmirror.cn/gh/xiaochen-G/cdnya@v1.1.21/blog/images/48vm5r0egvtexsy1.jpg)
+![BLG 晋级决赛官方海报](https://jsd.onmicrosoft.cn/gh/xiaochen-G/cdnya@v1.1.21/blog/images/48vm5r0egvtexsy1.jpg)
 
 BLG 3:1 拿下 T1，晋级决赛！🎉
 

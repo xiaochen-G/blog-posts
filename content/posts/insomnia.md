@@ -11,4 +11,4 @@ description: "今晚失眠了"
 
 今晚失眠了。
 
-![失眠的夜晚](https://cdn.jsdmirror.cn/gh/xiaochen-G/cdnya@v1.1.25/blog/images/insomnia-night.jpg)
+![失眠的夜晚](https://jsd.onmicrosoft.cn/gh/xiaochen-G/cdnya@v1.1.25/blog/images/insomnia-night.jpg)
